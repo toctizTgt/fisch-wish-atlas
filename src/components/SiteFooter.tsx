@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Compass, ExternalLink } from "lucide-react";
+import { T } from "./LanguageProvider";
 
 const REPO_URL =
   process.env.NEXT_PUBLIC_GITHUB_REPO_URL ||

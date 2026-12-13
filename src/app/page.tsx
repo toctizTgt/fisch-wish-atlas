@@ -17,6 +17,7 @@ import { FISCH_UPDATES } from "@/data/updates";
 import { TIER_DEFINITIONS } from "@/lib/scoring";
 import { VerificationBadge } from "@/components/VerificationBadge";
 import { HomeSearchBar } from "@/features/home/HomeSearchBar";
+import { T } from "@/components/LanguageProvider";
 
 const QUICK_NAV = [
   {
@@ -77,9 +78,10 @@ export default function HomePage() {
             Discover. Compare. Choose Your Next Rod.
           </p>
           <p className="max-w-xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            An independent fishing rod encyclopedia and wish intelligence platform for Roblox Fisch.
-            Every stat, passive, mutation EV, Wish eligibility rule, and enchant build is
-            cross-checked against Official Fisch Wiki revisions and real showcase footage.
+            <T
+              en="An independent fishing rod encyclopedia and wish intelligence platform for Roblox Fisch. Every stat, passive, mutation EV, Wish eligibility rule, and enchant build is cross-checked against Official Fisch Wiki revisions and real showcase footage."
+              vi="Nền tảng bách khoa toàn thư và cẩm nang lựa chọn Fishing Rod đáng Wish nhất trong Roblox Fisch. Mọi chỉ số, Passive, EV đột biến, điều kiện Wish và build Enchant đều được đối chiếu trực tiếp từ Official Fisch Wiki và video thực tế."
+            />
           </p>
 
           <div className="pt-1">
@@ -92,20 +94,20 @@ export default function HomePage() {
               className="inline-flex items-center gap-2 rounded-sm bg-[#102A35] px-4 py-2.5 text-sm font-semibold text-[#F5F4EF] transition-colors hover:bg-[#173F49] dark:bg-[#287C78] dark:hover:bg-[#31908b]"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-              <span>Explore Rods</span>
+              <T en="Explore Rods" vi="Khám phá Rod" />
             </Link>
             <Link
               href="/tier-list"
               className="inline-flex items-center gap-2 rounded-sm border border-[#102A35] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[#102A35] transition-colors hover:bg-[var(--surface-subtle)] dark:border-[#7AD1CC]/50 dark:text-[#EDF1F0]"
             >
               <Trophy className="h-4 w-4 text-[#B99A62]" aria-hidden="true" />
-              <span>View Wish Tier List</span>
+              <T en="View Wish Tier List" vi="Xem Wish Tier List" />
             </Link>
             <Link
               href="/compare"
               className="inline-flex items-center gap-1.5 px-2 py-2 text-sm font-medium text-[var(--teal)] hover:underline"
             >
-              <span>Compare up to 4 Rods</span>
+              <T en="Compare up to 4 Rods" vi="So sánh tối đa 4 Rod" />
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>

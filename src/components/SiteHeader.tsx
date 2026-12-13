@@ -7,24 +7,27 @@ import {
   Compass,
   GitCompare,
   Home,
+  Languages,
   Moon,
   Sparkles,
   Sun,
   Trophy,
 } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { useLanguage } from "./LanguageProvider";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Home", shortLabel: "Home", icon: Home },
-  { href: "/rods", label: "Rod Database", shortLabel: "Rods", icon: BookOpen },
-  { href: "/tier-list", label: "Wish Tier List", shortLabel: "Tier List", icon: Trophy },
-  { href: "/compare", label: "Compare", shortLabel: "Compare", icon: GitCompare },
-  { href: "/enchants", label: "Enchants & Builder", shortLabel: "Enchants", icon: Sparkles },
+  { href: "/", labelEn: "Home", labelVi: "Trang chủ", shortEn: "Home", shortVi: "Trang chủ", icon: Home },
+  { href: "/rods", labelEn: "Rod Database", labelVi: "Thư viện Rod", shortEn: "Rods", shortVi: "Rod", icon: BookOpen },
+  { href: "/tier-list", labelEn: "Wish Tier List", labelVi: "Xếp hạng Wish", shortEn: "Tier List", shortVi: "Tier List", icon: Trophy },
+  { href: "/compare", labelEn: "Compare", labelVi: "So sánh", shortEn: "Compare", shortVi: "So sánh", icon: GitCompare },
+  { href: "/enchants", labelEn: "Enchants & Builder", labelVi: "Enchant & Build", shortEn: "Enchants", shortVi: "Enchant", icon: Sparkles },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { theme, toggleTheme } = useTheme();
+  const { lang, toggleLang, t } = useLanguage();
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -47,7 +50,7 @@ export function SiteHeader() {
                 FISCH WISH ATLAS
               </span>
               <span className="hidden text-[11px] tracking-wide text-[var(--text-secondary)] sm:block">
-                Deep-Sea Rod Field Journal · v2.13
+                {t("Deep-Sea Rod Field Journal · v2.13", "Bách khoa Cần câu Fisch · v2.13")}
               </span>
             </div>
           </Link>
@@ -65,7 +68,7 @@ export function SiteHeader() {
                       : "text-[var(--text-main)] hover:bg-[var(--surface-subtle)]"
                   }`}
                 >
-                  {item.label}
+                  {lang === "vi" ? item.labelVi : item.labelEn}
                 </Link>
               );
             })}
@@ -73,8 +76,19 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <span className="hidden rounded-sm border border-[var(--border)] bg-[var(--surface-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)] lg:inline-block">
-              16 Verified Rods
+              {t("16 Verified Rods", "16 Rod đã kiểm chứng")}
             </span>
+
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label={lang === "vi" ? "Switch to English" : "Chuyển sang Tiếng Việt"}
+              className="inline-flex h-8 items-center gap-1 rounded-sm border border-[var(--border)] bg-[var(--surface)] px-2 text-xs font-bold text-[var(--navy)] transition-colors hover:border-[var(--teal)] hover:text-[var(--teal)]"
+            >
+              <Languages className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{lang === "vi" ? "VI" : "EN"}</span>
+            </button>
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -111,7 +125,7 @@ export function SiteHeader() {
                 }`}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
-                <span>{item.shortLabel}</span>
+                <span>{lang === "vi" ? item.shortVi : item.shortEn}</span>
               </Link>
             );
           })}

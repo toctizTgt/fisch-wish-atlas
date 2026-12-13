@@ -6,11 +6,13 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Search, ArrowRight } from "lucide-react";
 import type { FishingRod } from "@/types/rod";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export function HomeSearchBar({ rods }: { rods: FishingRod[] }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const router = useRouter();
+  const { t } = useLanguage();
 
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -52,7 +54,10 @@ export function HomeSearchBar({ rods }: { rods: FishingRod[] }) {
             }}
             onFocus={() => setOpen(true)}
             onBlur={() => setTimeout(() => setOpen(false), 160)}
-            placeholder="Search rods, mutations, or passives (e.g. Castbound, Black Fairy, Purgatorial)..."
+            placeholder={t(
+              "Search rods, mutations, or passives (e.g. Castbound, Black Fairy, Purgatorial)...",
+              "Tìm cần câu, đột biến, hoặc passive (VD: Castbound, Black Fairy, Purgatorial)..."
+            )}
             className="h-10 w-full rounded-l-sm border border-[var(--border-strong)] bg-[var(--surface)] pr-3 pl-9 text-sm text-[var(--text-main)] placeholder:text-[var(--text-secondary)] focus:border-[var(--teal)] focus:outline-none"
           />
         </div>
@@ -60,7 +65,7 @@ export function HomeSearchBar({ rods }: { rods: FishingRod[] }) {
           type="submit"
           className="inline-flex h-10 items-center gap-1.5 rounded-r-sm bg-[#102A35] px-4 text-sm font-semibold text-[#F5F4EF] transition-colors hover:bg-[#173F49] dark:bg-[#287C78] dark:hover:bg-[#31908b]"
         >
-          <span>Search</span>
+          <span>{t("Search", "Tìm kiếm")}</span>
         </button>
       </form>
 
