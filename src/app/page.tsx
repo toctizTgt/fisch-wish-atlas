@@ -164,22 +164,28 @@ export default function HomePage() {
               id="distinctions-heading"
               className="font-display text-lg font-bold text-[var(--navy)]"
             >
-              Atlas Role Leaders — Not Always the Same Rod
+              <T
+                en="Atlas Role Leaders — Not Always the Same Rod"
+                vi="Phân biệt Vai trò Đầu bảng — Không phải lúc nào cũng là 1 Rod"
+              />
             </h2>
             <p className="text-xs text-[var(--text-secondary)]">
-              Distinguishing peak raw power, limited Wish priority, money-making EV, and Lv 0 versatility.
+              <T
+                en="Distinguishing peak raw power, limited Wish priority, money-making EV, and Lv 0 versatility."
+                vi="Phân biệt rõ Rod mạnh nhất, đáng Wish nhất, kiếm tiền EV cao nhất và đa dụng Lv 0 nhất."
+              />
             </p>
           </div>
           <Link
             href="/tier-list"
             className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--teal)] hover:underline"
           >
-            <span>See scoring weights</span>
+            <T en="See scoring weights" vi="Xem trọng số chấm điểm" />
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--surface)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        <div className="grid grid-cols-1 divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--surface)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           {ROLE_DISTINCTIONS.map((item) => {
             const rod = getRodBySlug(item.rodSlug);
             if (!rod) return null;
@@ -187,7 +193,7 @@ export default function HomePage() {
               <Link
                 key={item.role}
                 href={`/rods/${rod.slug}`}
-                className="group flex flex-col justify-between p-4 transition-colors hover:bg-[var(--surface-subtle)]/60"
+                className="group flex min-w-0 flex-col justify-between p-4 transition-colors hover:bg-[var(--surface-subtle)]/60"
               >
                 <div>
                   <span className="text-[11px] font-bold tracking-wider uppercase text-[#B99A62]">
@@ -200,7 +206,7 @@ export default function HomePage() {
                       alt={rod.name}
                       className="h-9 w-9 shrink-0 object-contain"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <div className="font-display text-base font-bold text-[var(--navy)] group-hover:text-[var(--teal)]">
                         {rod.name}
                       </div>
@@ -214,7 +220,7 @@ export default function HomePage() {
                   </p>
                 </div>
                 <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--teal)]">
-                  <span>Inspect rod</span>
+                  <T en="Inspect rod" vi="Xem chi tiết" />
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
                 </span>
               </Link>
@@ -231,28 +237,31 @@ export default function HomePage() {
               id="featured-heading"
               className="font-display text-xl font-bold text-[var(--navy)]"
             >
-              Featured Rods
+              <T en="Featured Rods" vi="Các Rod Nổi bật" />
             </h2>
             <p className="mt-0.5 text-sm text-[var(--text-secondary)]">
-              Highest-impact Endgame and Lv 0 specimens audited for Wish value, passives, and Relic ROI.
+              <T
+                en="Highest-impact Endgame and Lv 0 specimens audited for Wish value, passives, and Relic ROI."
+                vi="Những cây cần Endgame và Lv 0 có tác động lớn nhất, đã kiểm chứng giá trị Wish, Passive và hiệu suất Relic."
+              />
             </p>
           </div>
           <Link
             href="/rods"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--teal)] hover:underline"
+            className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[var(--teal)] hover:underline"
           >
-            <span>All {FISHING_RODS.length} Rods</span>
+            <T en={`All ${FISHING_RODS.length} Rods`} vi={`Tất cả ${FISHING_RODS.length} Rod`} />
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featured.map((rod) => {
             const tierMeta = TIER_DEFINITIONS[rod.wishTier];
             return (
               <article
                 key={rod.slug}
-                className={`flex flex-col justify-between border border-[var(--border)] border-l-3 ${tierMeta.borderClass} bg-[var(--surface)] p-4`}
+                className={`flex min-w-0 flex-col justify-between border border-[var(--border)] border-l-3 ${tierMeta.borderClass} bg-[var(--surface)] p-4`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -292,7 +301,7 @@ export default function HomePage() {
 
                 <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3">
                   <div className="tabular-nums text-xs text-[var(--text-secondary)]">
-                    Rating:{" "}
+                    <T en="Rating:" vi="Điểm:" />{" "}
                     <span className="font-bold text-[var(--navy)]">
                       {rod.ratings.weightedScore.toFixed(2)} / 10
                     </span>
@@ -303,7 +312,7 @@ export default function HomePage() {
                     href={`/rods/${rod.slug}`}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#102A35] hover:text-[var(--teal)] dark:text-[#7AD1CC]"
                   >
-                    <span>View Details</span>
+                    <T en="View Details" vi="Chi tiết" />
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
@@ -314,12 +323,12 @@ export default function HomePage() {
       </section>
 
       {/* Quick Navigation + Latest Verified Updates Editorial Split */}
-      <section className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <section className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="min-w-0 lg:col-span-5">
           <div className="mb-3 flex items-center gap-2 border-b border-[var(--border)] pb-2">
             <Compass className="h-4 w-4 text-[#B99A62]" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-[var(--navy)]">
-              Quick Navigation
+              <T en="Quick Navigation" vi="Điều hướng Nhanh" />
             </h2>
           </div>
           <div className="divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--surface)]">
@@ -331,9 +340,9 @@ export default function HomePage() {
                   href={item.href}
                   className="group flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-[var(--surface-subtle)]"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
                     <Icon className="h-4 w-4 shrink-0 text-[var(--teal)]" aria-hidden="true" />
-                    <div>
+                    <div className="min-w-0">
                       <div className="text-sm font-semibold text-[var(--navy)] group-hover:text-[var(--teal)]">
                         {item.title}
                       </div>
@@ -350,15 +359,17 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="mb-3 flex items-center justify-between border-b border-[var(--border)] pb-2">
             <div className="flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-[var(--teal)]" aria-hidden="true" />
               <h2 className="font-display text-lg font-bold text-[var(--navy)]">
-                Latest Verified Fisch Updates
+                <T en="Latest Verified Fisch Updates" vi="Cập nhật Fisch Mới nhất (Đã kiểm chứng)" />
               </h2>
             </div>
-            <span className="text-xs text-[var(--text-secondary)]">Source: Fischipedia</span>
+            <span className="text-xs text-[var(--text-secondary)]">
+              <T en="Source: Fischipedia" vi="Nguồn: Fischipedia" />
+            </span>
           </div>
 
           <div className="divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--surface)]">

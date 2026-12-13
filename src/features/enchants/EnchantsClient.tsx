@@ -17,6 +17,7 @@ import type { EnchantCategory, Enchantment } from "@/types/enchant";
 import type { FishingRod } from "@/types/rod";
 import { evaluateEnchantBuild, type BuilderMode } from "@/lib/enchant-engine";
 import { VerificationBadge } from "@/components/VerificationBadge";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const CATEGORIES: ("All" | EnchantCategory)[] = [
   "All",
@@ -51,6 +52,7 @@ export function EnchantsClient({
   const initialRodSlug = searchParams.get("rod");
   const defaultRod =
     rods.find((r) => r.slug === initialRodSlug)?.slug ?? rods[0]?.slug ?? "black-fairy";
+  const { t } = useLanguage();
 
   const [activeTab, setActiveTab] = useState<"builder" | "database">("builder");
 
@@ -226,7 +228,7 @@ export function EnchantsClient({
           }`}
         >
           <Sliders className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Interactive Enchant Builder</span>
+          <span>{t("Interactive Enchant Builder", "Bộ dựng Build Enchant")}</span>
         </button>
         <button
           type="button"
@@ -238,20 +240,20 @@ export function EnchantsClient({
           }`}
         >
           <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Enchant Database ({enchants.length})</span>
+          <span>{t("Enchant Database", "Thư viện Enchant")} ({enchants.length})</span>
         </button>
       </div>
 
       {activeTab === "builder" ? (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Builder Controls */}
-          <div className="space-y-5 border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-5">
+          <div className="min-w-0 space-y-5 border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-5">
             <div>
               <label
                 htmlFor="builder-rod"
                 className="block text-xs font-bold uppercase tracking-wider text-[var(--navy)]"
               >
-                1. Select Fishing Rod
+                {t("1. Select Fishing Rod", "1. Chọn Fishing Rod")}
               </label>
               <select
                 id="builder-rod"
@@ -291,16 +293,16 @@ export function EnchantsClient({
             {/* Quick Presets */}
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-[var(--navy)]">
-                Quick-Fill Presets
+                {t("Quick-Fill Presets", "Chọn nhanh Build Mẫu")}
               </div>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {(
                   [
                     ["bis", "BiS"],
-                    ["money", "Money Making"],
+                    ["money", t("Money Making", "Kiếm tiền")],
                     ["boss", "Boss"],
-                    ["afk", "AFK / Comfort"],
-                    ["specialized", "Specialized"],
+                    ["afk", t("AFK / Comfort", "AFK / Kéo Nhàn")],
+                    ["specialized", t("Specialized", "Chuyên biệt")],
                     ["budget", "Budget"],
                   ] as [PresetType, string][]
                 ).map(([id, label]) => (
@@ -319,7 +321,7 @@ export function EnchantsClient({
             {/* Enchant Architecture Mode Switch */}
             <div className="border-t border-[var(--border)] pt-4">
               <div className="text-xs font-bold uppercase tracking-wider text-[var(--navy)]">
-                2. Enchant Architecture (Mutually Exclusive)
+                {t("2. Enchant Architecture (Mutually Exclusive)", "2. Kiến trúc Enchant (Không dùng song song)")}
               </div>
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <button
@@ -331,7 +333,7 @@ export function EnchantsClient({
                       : "border-[var(--border)] bg-[var(--bg)] text-[var(--text-main)]"
                   }`}
                 >
-                  <div className="font-bold">Dual-Slot Standard</div>
+                  <div className="font-bold">{t("Dual-Slot Standard", "Dual-Slot Chuẩn")}</div>
                   <div className="mt-0.5 text-[10px] opacity-85">1 Primary + 1 Secondary</div>
                 </button>
                 <button
@@ -361,7 +363,7 @@ export function EnchantsClient({
                     onChange={(e) => setPrimaryId(e.target.value)}
                     className="mt-1 h-9 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-xs"
                   >
-                    <option value="">— None —</option>
+                    <option value="">{t("— None —", "— Không chọn —")}</option>
                     {primaryPool.map((e) => (
                       <option key={e.id} value={e.id}>
                         {e.name} [{e.category}]
@@ -380,7 +382,7 @@ export function EnchantsClient({
                     onChange={(e) => setSecondaryId(e.target.value)}
                     className="mt-1 h-9 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-xs"
                   >
-                    <option value="">— None —</option>
+                    <option value="">{t("— None —", "— Không chọn —")}</option>
                     {secondaryPool.map((e) => (
                       <option key={e.id} value={e.id}>
                         {e.name} [{e.category}]
@@ -401,7 +403,7 @@ export function EnchantsClient({
                     onChange={(e) => setSovereignId(e.target.value)}
                     className="mt-1 h-9 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-xs"
                   >
-                    <option value="">— None —</option>
+                    <option value="">{t("— None —", "— Không chọn —")}</option>
                     {sovereignPool.map((e) => (
                       <option key={e.id} value={e.id}>
                         {e.name} [{e.sovereignTier} Tier]
@@ -420,7 +422,7 @@ export function EnchantsClient({
                     onChange={(e) => setAffixTwistedId(e.target.value)}
                     className="mt-1 h-9 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-xs"
                   >
-                    <option value="">— None —</option>
+                    <option value="">{t("— None —", "— Không chọn —")}</option>
                     {twistedAffixPool.map((e) => (
                       <option key={e.id} value={e.id}>
                         {e.name}
@@ -439,7 +441,7 @@ export function EnchantsClient({
                     onChange={(e) => setAffixQuestId(e.target.value)}
                     className="mt-1 h-9 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-xs"
                   >
-                    <option value="">— None —</option>
+                    <option value="">{t("— None —", "— Không chọn —")}</option>
                     {questAffixPool.map((e) => (
                       <option key={e.id} value={e.id}>
                         {e.name}
@@ -451,10 +453,10 @@ export function EnchantsClient({
                 <div className="rounded-xs border border-[var(--border)] bg-[var(--bg)] p-3">
                   <div className="flex items-center justify-between text-xs">
                     <label htmlFor="power-level" className="font-semibold text-[var(--navy)]">
-                      Keeperbound Power Level
+                      {t("Keeperbound Power Level", "Mức Power Level Keeperbound")}
                     </label>
                     <span className="tabular-nums font-bold text-[var(--teal)]">
-                      {powerLevel}% {powerLevel === 0 ? "(Halved!)" : "(Full Power)"}
+                      {powerLevel}% {powerLevel === 0 ? t("(Halved!)", "(Bị chia đôi!)") : t("(Full Power)", "(Toàn lực)")}
                     </span>
                   </div>
                   <input
@@ -468,7 +470,10 @@ export function EnchantsClient({
                     className="mt-2 w-full accent-[var(--teal)]"
                   />
                   <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
-                    Slide to 0% to preview the verified Wiki penalty where Sovereign effects halve.
+                    {t(
+                      "Slide to 0% to preview the verified Wiki penalty where Sovereign effects halve.",
+                      "Kéo về 0% để xem cơ chế phạt trên Wiki: hiệu ứng Sovereign bị giảm một nửa."
+                    )}
                   </p>
                 </div>
               </div>
@@ -476,20 +481,20 @@ export function EnchantsClient({
           </div>
 
           {/* Right: Live Evaluation Output */}
-          <div className="space-y-5 lg:col-span-7">
+          <div className="min-w-0 space-y-5 lg:col-span-7">
             {/* Verdict Header */}
             <div className="border border-[var(--border)] bg-[var(--surface)] p-5">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-3">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                    Combo Evaluation · {mode === "dual-slot" ? "Dual-Slot" : "Keeperbound"}
+                    {t("Combo Evaluation", "Đánh giá Combo")} · {mode === "dual-slot" ? "Dual-Slot" : "Keeperbound"}
                   </span>
                   <h2 className="font-display text-lg font-extrabold text-[var(--navy)]">
                     {evaluation.verdictTitle}
                   </h2>
                 </div>
                 <span className={`rounded-xs border px-3 py-1 text-sm font-extrabold ${gradeBadge(evaluation.grade)}`}>
-                  Grade: {evaluation.grade}
+                  {t("Grade:", "Hạng:")} {evaluation.grade}
                 </span>
               </div>
               <p className="mt-2.5 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -501,10 +506,10 @@ export function EnchantsClient({
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
                     <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-[10px] font-bold uppercase text-[var(--text-secondary)]">
-                      <th className="px-3 py-2">Stat</th>
-                      <th className="px-3 py-2">Base Rod</th>
-                      <th className="px-3 py-2">Enchant Delta</th>
-                      <th className="px-3 py-2">Modeled Result</th>
+                      <th className="px-3 py-2">{t("Stat", "Chỉ số")}</th>
+                      <th className="px-3 py-2">{t("Base Rod", "Gốc Rod")}</th>
+                      <th className="px-3 py-2">{t("Enchant Delta", "Thay đổi")}</th>
+                      <th className="px-3 py-2">{t("Modeled Result", "Sau Enchant")}</th>
                     </tr>
                   </thead>
                   <tbody className="tabular-nums divide-y divide-[var(--border)]">
@@ -543,7 +548,7 @@ export function EnchantsClient({
               {evaluation.warnings.length > 0 && (
                 <div className="mt-4 space-y-2">
                   <div className="text-xs font-bold uppercase tracking-wider text-[var(--navy)]">
-                    Diagnostic Checks ({evaluation.warnings.length})
+                    {t("Diagnostic Checks", "Kiểm tra Xung đột & Chỉ số thừa")} ({evaluation.warnings.length})
                   </div>
                   {evaluation.warnings.map((w, i) => {
                     const styles =
@@ -578,7 +583,7 @@ export function EnchantsClient({
               )}
 
               <p className="mt-4 border-t border-[var(--border)] pt-3 text-[11px] leading-relaxed text-[var(--text-secondary)]">
-                <strong>Methodology Notice:</strong> {evaluation.formulaDisclaimer}
+                <strong>{t("Methodology Notice:", "Lưu ý Công thức:")}</strong> {evaluation.formulaDisclaimer}
               </p>
             </div>
           </div>
@@ -596,7 +601,10 @@ export function EnchantsClient({
                 type="search"
                 value={dbQuery}
                 onChange={(e) => setDbQuery(e.target.value)}
-                placeholder="Search enchantment name, relic type, stat effect, or rod compatibility..."
+                placeholder={t(
+                  "Search enchantment name, relic type, stat effect, or rod compatibility...",
+                  "Tìm tên Enchant, loại Relic, chỉ số hoặc Rod phù hợp..."
+                )}
                 className="h-9 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] pr-3 pl-9 text-xs"
               />
             </div>
@@ -613,17 +621,17 @@ export function EnchantsClient({
                       : "border-[var(--border)] bg-[var(--bg)] text-[var(--text-main)] hover:border-[var(--teal)]"
                   }`}
                 >
-                  {cat}
+                  {cat === "All" ? t("All", "Tất cả") : cat}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {filteredEnchants.map((e) => (
               <article
                 key={e.id}
-                className="flex flex-col justify-between border border-[var(--border)] bg-[var(--surface)] p-4"
+                className="flex min-w-0 flex-col justify-between border border-[var(--border)] bg-[var(--surface)] p-4"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -650,7 +658,7 @@ export function EnchantsClient({
                   </div>
 
                   <p className="tabular-nums mt-2 text-[11px] text-[var(--text-secondary)]">
-                    Roll Rate: {e.rollRateText}
+                    {t("Roll Rate:", "Tỷ lệ ra:")} {e.rollRateText}
                   </p>
 
                   <ul className="mt-2.5 space-y-1 border-y border-[var(--border)] py-2 text-xs text-[var(--text-main)]">
@@ -665,10 +673,10 @@ export function EnchantsClient({
 
                 <div className="mt-2.5 space-y-1.5 text-xs">
                   <p className="text-[var(--text-main)]">
-                    <strong className="text-[var(--teal)]">Best On:</strong> {e.bestOn}
+                    <strong className="text-[var(--teal)]">{t("Best On:", "Hợp nhất với:")}</strong> {e.bestOn}
                   </p>
                   <p className="text-[var(--text-secondary)]">
-                    <strong className="text-red-800 dark:text-red-300">Avoid When:</strong> {e.avoidWhen}
+                    <strong className="text-red-800 dark:text-red-300">{t("Avoid When:", "Tránh dùng khi:")}</strong> {e.avoidWhen}
                   </p>
                 </div>
               </article>
@@ -678,20 +686,25 @@ export function EnchantsClient({
           {/* Pool Pity Math Reference Table */}
           <section className="overflow-x-auto border border-[var(--border)] bg-[var(--surface)] p-4">
             <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[var(--navy)]">
-              Relic Pool Pity & Keep Threshold Reference (Sampling Without Replacement)
+              {t(
+                "Relic Pool Pity & Keep Threshold Reference (Sampling Without Replacement)",
+                "Bảng Ngưỡng Giữ Tạm (Keep Threshold) & Toán học Pool Pity"
+              )}
             </h2>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Fisch removes rolled enchants from the Relic pool until empty. Accepting 1 of 2–3
-              strong targets reduces expected Relic spend by 33%–50%:
+              {t(
+                "Fisch removes rolled enchants from the Relic pool until empty. Accepting 1 of 2–3 strong targets reduces expected Relic spend by 33%–50%:",
+                "Fisch rút bỏ Enchant đã roll khỏi bể cho tới khi hết bể mới reset. Chấp nhận giữ tạm 1 trong 2–3 dòng mạnh giúp tiết kiệm 33%–50% lượng Relic:"
+              )}
             </p>
             <table className="tabular-nums mt-3 w-full min-w-[580px] border-collapse text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)] text-[11px] uppercase text-[var(--text-secondary)]">
-                  <th className="px-3 py-2">Relic Type (Pool N)</th>
-                  <th className="px-3 py-2">Initial / Reroll Odds</th>
-                  <th className="px-3 py-2">Expected Rolls (1 Target)</th>
-                  <th className="px-3 py-2">Keep 1 of 2 Targets</th>
-                  <th className="px-3 py-2">Keep 1 of 3 Targets</th>
+                  <th className="px-3 py-2">{t("Relic Type (Pool N)", "Loại Relic (Bể N)")}</th>
+                  <th className="px-3 py-2">{t("Initial / Reroll Odds", "Tỷ lệ Đầu / Reroll")}</th>
+                  <th className="px-3 py-2">{t("Expected Rolls (1 Target)", "Kỳ vọng Roll (1 Dòng)")}</th>
+                  <th className="px-3 py-2">{t("Keep 1 of 2 Targets", "Giữ 1 trong 2 Dòng")}</th>
+                  <th className="px-3 py-2">{t("Keep 1 of 3 Targets", "Giữ 1 trong 3 Dòng")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border)]">

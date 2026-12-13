@@ -17,6 +17,7 @@ import { FISHING_RODS, getRodBySlug } from "@/data/rods";
 import { TIER_DEFINITIONS, WISH_CRITERIA_META } from "@/lib/scoring";
 import { VerificationBadge } from "@/components/VerificationBadge";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
+import { T } from "@/components/LanguageProvider";
 
 export function generateStaticParams() {
   return FISHING_RODS.map((r) => ({ slug: r.slug }));
@@ -119,7 +120,7 @@ export default async function RodDetailPage({
           className="inline-flex items-center gap-1.5 font-semibold text-[var(--teal)] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to Rod Database</span>
+          <T en="Back to Rod Database" vi="Quay lại Thư viện Rod" />
         </Link>
         <div className="flex flex-wrap items-center gap-2">
           <Link
@@ -127,21 +128,21 @@ export default async function RodDetailPage({
             className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--text-main)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
           >
             <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Compare This Rod</span>
+            <T en="Compare This Rod" vi="So sánh Rod này" />
           </Link>
           <Link
             href={`/enchants?rod=${rod.slug}`}
             className="inline-flex items-center gap-1.5 rounded-xs bg-[#102A35] px-2.5 py-1 font-semibold text-[#F5F4EF] hover:bg-[#173F49] dark:bg-[#287C78]"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Open in Enchant Builder</span>
+            <T en="Open in Enchant Builder" vi="Mở trong Bộ dựng Enchant" />
           </Link>
         </div>
       </div>
 
       {/* SECTION 1: ROD IDENTITY */}
-      <section className="grid gap-6 border border-[var(--border)] bg-[var(--surface)] p-5 lg:grid-cols-12">
-        <div className="flex flex-col items-center justify-center border border-[var(--border)] bg-[var(--bg)] p-6 lg:col-span-4">
+      <section className="grid grid-cols-1 gap-6 border border-[var(--border)] bg-[var(--surface)] p-5 lg:grid-cols-12">
+        <div className="flex min-w-0 flex-col items-center justify-center border border-[var(--border)] bg-[var(--bg)] p-6 lg:col-span-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={assetUrl(rod.image.localPath)}
@@ -153,7 +154,7 @@ export default async function RodDetailPage({
           </p>
         </div>
 
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           <div className="flex flex-wrap items-center gap-2">
             <span className={`rounded-xs border px-2 py-0.5 text-xs font-bold ${tierMeta.badgeClass}`}>
               Wish Tier {rod.wishTier} — {tierMeta.subtitle}
@@ -185,7 +186,7 @@ export default async function RodDetailPage({
             </div>
           )}
 
-          <dl className="grid gap-3 border-t border-[var(--border)] pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="grid grid-cols-1 gap-3 border-t border-[var(--border)] pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <dt className="font-semibold uppercase text-[var(--text-secondary)]">Wish Status</dt>
               <dd className="mt-0.5 font-bold text-[var(--navy)]">{rod.wishStatus}</dd>
@@ -267,7 +268,7 @@ export default async function RodDetailPage({
         </div>
 
         {rod.gallery.length > 1 && (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {rod.gallery.map((item) => (
               <figure
                 key={item.localPath}
@@ -293,7 +294,7 @@ export default async function RodDetailPage({
           </div>
         )}
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {rod.videos.map((v) => (
             <YouTubeEmbed key={v.id} video={v} />
           ))}
@@ -301,8 +302,8 @@ export default async function RodDetailPage({
       </section>
 
       {/* SECTION 3: ROD STATS + SECTION 4: PASSIVE & MUTATION ANALYSIS */}
-      <section className="grid gap-8 lg:grid-cols-12">
-        <div className="space-y-4 lg:col-span-5">
+      <section className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="min-w-0 space-y-4 lg:col-span-5">
           <div className="border-b border-[var(--border)] pb-2">
             <h2 className="font-display text-xl font-bold text-[var(--navy)]">3. Verified Rod Stats</h2>
             <p className="text-xs text-[var(--text-secondary)]">
@@ -399,7 +400,7 @@ export default async function RodDetailPage({
           </div>
         </div>
 
-        <div className="space-y-6 lg:col-span-7">
+        <div className="min-w-0 space-y-6 lg:col-span-7">
           <div className="border-b border-[var(--border)] pb-2">
             <h2 className="font-display text-xl font-bold text-[var(--navy)]">
               4. Passive & Mutation Analysis
@@ -509,8 +510,8 @@ export default async function RodDetailPage({
           <p className="text-xs text-[var(--text-secondary)]">{rod.ratings.explanation}</p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="grid gap-3 border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-2 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-3 border border-[var(--border)] bg-[var(--surface)] p-4 sm:grid-cols-2 lg:col-span-7">
             {perfEntries.map((p) => (
               <StatBar
                 key={p.label}
@@ -580,7 +581,7 @@ export default async function RodDetailPage({
           </Link>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[
             rod.enchantRecommendations.bestOverall,
             rod.enchantRecommendations.maxMoney,
@@ -641,8 +642,8 @@ export default async function RodDetailPage({
       </section>
 
       {/* SECTION 7: FINAL VERDICT & SOURCES */}
-      <section aria-labelledby="verdict-heading" className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-8">
+      <section aria-labelledby="verdict-heading" className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="min-w-0 space-y-4 border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-8">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
             <h2 id="verdict-heading" className="font-display text-xl font-bold text-[var(--navy)]">
               7. Final Verdict — Should You Wish for {rod.name}?
@@ -657,7 +658,7 @@ export default async function RodDetailPage({
             <strong>Best suited for:</strong> {rod.verdict.bestFor}
           </p>
 
-          <div className="grid gap-4 pt-1 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 pt-1 sm:grid-cols-2">
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
                 Key Strengths
@@ -718,7 +719,7 @@ export default async function RodDetailPage({
         </div>
 
         {/* Sources & Provenance */}
-        <aside className="space-y-3 border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-4">
+        <aside className="min-w-0 space-y-3 border border-[var(--border)] bg-[var(--surface)] p-5 lg:col-span-4">
           <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[var(--navy)]">
             Verification & Sources
           </h3>

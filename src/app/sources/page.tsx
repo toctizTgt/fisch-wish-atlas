@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { AlertTriangle, BookOpen, ExternalLink, FolderArchive } from "lucide-react";
 import { FISHING_RODS } from "@/data/rods";
 import { VerificationBadge } from "@/components/VerificationBadge";
+import { T } from "@/components/LanguageProvider";
 
 export const metadata: Metadata = {
   title: "Sources, Verification & Disclaimer",
@@ -18,15 +19,19 @@ export default function SourcesPage() {
     <div className="space-y-8">
       <header className="border-b border-[var(--border)] pb-4">
         <p className="text-xs font-semibold tracking-wider uppercase text-[#B99A62]">
-          Provenance & Research Standards
+          <T en="Provenance & Research Standards" vi="Nguồn dữ liệu & Tiêu chuẩn Kiểm chứng" />
         </p>
         <h1 className="font-display mt-1 text-2xl font-extrabold text-[var(--navy)] sm:text-3xl">
-          Sources, Media Archive & Data Disclaimer
+          <T
+            en="Sources, Media Archive & Data Disclaimer"
+            vi="Nguồn dữ liệu, Kho Media & Miễn trừ Trách nhiệm"
+          />
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-[var(--text-secondary)]">
-          Fisch Wish Atlas is an independent fan-made project and is not affiliated with Roblox or
-          the Fisch development team. Community wikis are cited transparently and never mislabeled
-          as official developer statements.
+          <T
+            en="Fisch Wish Atlas is an independent fan-made project and is not affiliated with Roblox or the Fisch development team. Community wikis are cited transparently and never mislabeled as official developer statements."
+            vi="Fisch Wish Atlas là dự án độc lập do cộng đồng thực hiện, không liên kết với Roblox hay đội ngũ phát triển Fisch. Wiki cộng đồng được trích dẫn minh bạch và không tự ý gán mác nguồn chính thức của nhà phát triển."
+          />
         </p>
       </header>
 
@@ -35,7 +40,10 @@ export default function SourcesPage() {
         <div className="flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-[#B99A62]" aria-hidden="true" />
           <h2 className="font-display text-lg font-bold text-[var(--navy)]">
-            Resolved & Flagged Data Discrepancies (PDF vs Live Fischipedia)
+            <T
+              en="Resolved & Flagged Data Discrepancies (PDF vs Live Fischipedia)"
+              vi="Các Sai lệch Đã Đối chiếu & Gắn cờ (PDF vs Fischipedia)"
+            />
           </h2>
         </div>
         <div className="divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--surface)]">
@@ -52,13 +60,13 @@ export default function SourcesPage() {
                   <VerificationBadge status={d.status} compact />
                 </div>
                 <p className="mt-1.5 text-[var(--text-secondary)]">
-                  <strong>Prior claim:</strong> {d.previousClaim}
+                  <strong><T en="Prior claim:" vi="Dữ liệu cũ:" /></strong> {d.previousClaim}
                 </p>
                 <p className="mt-1 text-[var(--text-main)]">
-                  <strong>Verified finding:</strong> {d.verifiedFinding}
+                  <strong><T en="Verified finding:" vi="Kết quả đối chiếu:" /></strong> {d.verifiedFinding}
                 </p>
                 <p className="mt-1 text-[var(--text-secondary)]">
-                  <strong>Impact:</strong> {d.impact}
+                  <strong><T en="Impact:" vi="Tác động:" /></strong> {d.impact}
                 </p>
               </div>
             ))
@@ -67,23 +75,25 @@ export default function SourcesPage() {
       </section>
 
       {/* Media Archive Summary */}
-      <section className="grid gap-6 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="space-y-3 border border-[var(--border)] bg-[var(--surface)] p-5">
           <div className="flex items-center gap-2">
             <FolderArchive className="h-4 w-4 text-[var(--teal)]" aria-hidden="true" />
             <h2 className="font-display text-base font-bold text-[var(--navy)]">
-              Media & Visual Archive (`media-archive/`)
+              <T en="Media & Visual Archive (media-archive/)" vi="Kho Lưu trữ Hình ảnh & Video (media-archive/)" />
             </h2>
           </div>
           <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-            All verified visual assets and video references are cataloged in the repository&apos;s
-            dedicated <code>media-archive/</code> directory with retrieval dates and source links:
+            <T
+              en="All verified visual assets and video references are cataloged in the repository's dedicated media-archive/ directory with retrieval dates and source links:"
+              vi="Toàn bộ hình ảnh đã kiểm chứng và danh mục video được lưu trong thư mục media-archive/ kèm ngày thu thập và liên kết nguồn:"
+            />
           </p>
           <ul className="space-y-1.5 text-xs text-[var(--text-main)]">
-            <li>• <strong>{FISHING_RODS.length} Rod Model PNGs</strong> from Official Fisch Wiki (CC BY-SA 4.0)</li>
+            <li>• <strong>{FISHING_RODS.length} Rod Model PNGs</strong> — Official Fisch Wiki (CC BY-SA 4.0)</li>
             <li>• <strong>9 UI & Passive Showcase GIFs/PNGs</strong> (Astraeus, Polaris, Nate&apos;s Blade)</li>
-            <li>• <strong>9 Relic Icon PNGs</strong> for the Enchant Database & Builder</li>
-            <li>• <strong>{totalVideos} YouTube Showcase & Guide Videos</strong> verified live via YouTube oEmbed API (embedded via official YouTube iframe player — zero video redistribution)</li>
+            <li>• <strong>9 Relic Icon PNGs</strong> — Enchant Database & Builder</li>
+            <li>• <strong>{totalVideos} Video Showcase & Guide YouTube</strong> — oEmbed API</li>
           </ul>
         </div>
 
@@ -91,7 +101,7 @@ export default function SourcesPage() {
           <div className="flex items-center gap-2">
             <BookOpen className="h-4 w-4 text-[var(--teal)]" aria-hidden="true" />
             <h2 className="font-display text-base font-bold text-[var(--navy)]">
-              Primary Research References
+              <T en="Primary Research References" vi="Nguồn Tham khảo Chính" />
             </h2>
           </div>
           <ul className="space-y-2 text-xs">

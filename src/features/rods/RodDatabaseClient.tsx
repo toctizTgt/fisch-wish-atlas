@@ -16,6 +16,8 @@ import {
 import type { FishingRod, RodFilterTag, WishAvailabilityStatus } from "@/types/rod";
 import { TIER_DEFINITIONS } from "@/lib/scoring";
 import { VerificationBadge } from "@/components/VerificationBadge";
+import { useLanguage } from "@/components/LanguageProvider";
+import { FILTER_TAG_I18N, WISH_DECISION_I18N, WISH_STATUS_I18N } from "@/lib/i18n";
 
 type SortKey =
   | "highest-rating"
@@ -26,18 +28,18 @@ type SortKey =
   | "recently-updated"
   | "alphabetical";
 
-const PRIMARY_FILTERS: { id: "all" | RodFilterTag; label: string }[] = [
-  { id: "all", label: "All Rods" },
-  { id: "best-to-wish", label: "Best to Wish" },
-  { id: "endgame", label: "Endgame" },
-  { id: "beginner", label: "Beginner" },
-  { id: "limited", label: "Limited" },
-  { id: "event", label: "Event" },
-  { id: "quest", label: "Quest" },
-  { id: "high-money", label: "High Money Making" },
-  { id: "high-luck", label: "High Luck" },
-  { id: "best-passive", label: "Best Passive" },
-  { id: "best-overall", label: "Best Overall" },
+const PRIMARY_FILTER_KEYS: ("all" | RodFilterTag)[] = [
+  "all",
+  "best-to-wish",
+  "endgame",
+  "beginner",
+  "limited",
+  "event",
+  "quest",
+  "high-money",
+  "high-luck",
+  "best-passive",
+  "best-overall",
 ];
 
 function numStat(v: number | "inf" | "-inf" | null): number {
@@ -51,6 +53,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
   const initialQ = searchParams.get("q") ?? "";
   const initialTag = (searchParams.get("tag") as "all" | RodFilterTag) || "all";
   const initialSort = (searchParams.get("sort") as SortKey) || "highest-rating";
+  const { lang, t } = useLanguage();
 
   const [query, setQuery] = useState(initialQ);
   const [activeTag, setActiveTag] = useState<"all" | RodFilterTag>(initialTag);
@@ -174,7 +177,10 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search rod name, mutation, or passive mechanic..."
+              placeholder={t(
+                "Search rod name, mutation, or passive mechanic...",
+                "Tìm tên Rod, Mutation hoặc Passive..."
+              )}
               className="h-9 w-full rounded-sm border border-[var(--border-strong)] bg-[var(--bg)] pr-3 pl-9 text-sm text-[var(--text-main)] focus:border-[var(--teal)] focus:outline-none"
             />
           </div>
@@ -189,13 +195,13 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               className="h-9 rounded-sm border border-[var(--border-strong)] bg-[var(--bg)] px-2.5 text-xs font-medium text-[var(--text-main)] focus:border-[var(--teal)] focus:outline-none"
             >
-              <option value="highest-rating">Sort: Highest Rating</option>
-              <option value="best-overall">Sort: Best Overall</option>
-              <option value="highest-luck">Sort: Highest Luck</option>
-              <option value="highest-ps">Sort: Highest Progress Speed</option>
-              <option value="best-money">Sort: Best Money Making</option>
-              <option value="recently-updated">Sort: Recently Updated</option>
-              <option value="alphabetical">Sort: Alphabetical</option>
+              <option value="highest-rating">{t("Sort: Highest Rating", "Sắp xếp: Điểm cao nhất")}</option>
+              <option value="best-overall">{t("Sort: Best Overall", "Sắp xếp: Mạnh toàn diện")}</option>
+              <option value="highest-luck">{t("Sort: Highest Luck", "Sắp xếp: Luck cao nhất")}</option>
+              <option value="highest-ps">{t("Sort: Highest Progress Speed", "Sắp xếp: Progress Speed cao nhất")}</option>
+              <option value="best-money">{t("Sort: Best Money Making", "Sắp xếp: Kiếm tiền tốt nhất")}</option>
+              <option value="recently-updated">{t("Sort: Recently Updated", "Sắp xếp: Mới cập nhật")}</option>
+              <option value="alphabetical">{t("Sort: Alphabetical", "Sắp xếp: A → Z")}</option>
             </select>
 
             <button
@@ -208,7 +214,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
               }`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Stat Filters</span>
+              <span>{t("Stat Filters", "Lọc Chỉ số")}</span>
               {hasActiveAdvanced && <span className="h-1.5 w-1.5 rounded-full bg-[#B99A62]" />}
             </button>
 
@@ -243,20 +249,20 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
 
         {/* 11 Primary Filter Pills */}
         <div className="flex flex-wrap gap-1.5 pt-1">
-          {PRIMARY_FILTERS.map((f) => {
-            const active = activeTag === f.id;
+          {PRIMARY_FILTER_KEYS.map((key) => {
+            const active = activeTag === key;
             return (
               <button
-                key={f.id}
+                key={key}
                 type="button"
-                onClick={() => setActiveTag(f.id)}
+                onClick={() => setActiveTag(key)}
                 className={`rounded-xs border px-2.5 py-1 text-xs font-medium transition-colors ${
                   active
                     ? "border-[#102A35] bg-[#102A35] text-[#F5F4EF] dark:border-[#287C78] dark:bg-[#287C78]"
                     : "border-[var(--border)] bg-[var(--bg)] text-[var(--text-main)] hover:border-[var(--teal)]"
                 }`}
               >
-                {f.label}
+                {FILTER_TAG_I18N[key][lang]}
               </button>
             );
           })}
@@ -264,18 +270,18 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
 
         {/* Collapsible Additional Stat Filters */}
         {showAdvanced && (
-          <div className="grid gap-3 border-t border-[var(--border)] pt-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-3 border-t border-[var(--border)] pt-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5">
             <div>
               <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)]">
-                Level Requirement
+                {t("Level Requirement", "Yêu cầu Level")}
               </label>
               <select
                 value={levelFilter}
                 onChange={(e) => setLevelFilter(e.target.value as typeof levelFilter)}
                 className="mt-1 h-8 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2 text-xs"
               >
-                <option value="all">Any Level</option>
-                <option value="0">Level 0 (Beginner / Versatile)</option>
+                <option value="all">{t("Any Level", "Mọi Level")}</option>
+                <option value="0">{t("Level 0 (Beginner / Versatile)", "Level 0 (Tân thủ / Đa dụng)")}</option>
                 <option value="mid">Level 1–999</option>
                 <option value="1000">Level 1000 (Endgame)</option>
               </select>
@@ -283,24 +289,24 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
 
             <div>
               <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)]">
-                Wish Availability
+                {t("Wish Availability", "Trạng thái Wish")}
               </label>
               <select
                 value={wishFilter}
                 onChange={(e) => setWishFilter(e.target.value as typeof wishFilter)}
                 className="mt-1 h-8 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2 text-xs"
               >
-                <option value="all">All Statuses</option>
-                <option value="Eligible — Wish of the Sky">Eligible — Wish of the Sky</option>
-                <option value="Permanent Quest">Permanent Quest</option>
-                <option value="Unobtainable — Seasonal Event">Seasonal Event</option>
-                <option value="Level Milestone">Level Milestone</option>
+                <option value="all">{t("All Statuses", "Tất cả")}</option>
+                <option value="Eligible — Wish of the Sky">{WISH_STATUS_I18N["Eligible — Wish of the Sky"][lang]}</option>
+                <option value="Permanent Quest">{WISH_STATUS_I18N["Permanent Quest"][lang]}</option>
+                <option value="Unobtainable — Seasonal Event">{WISH_STATUS_I18N["Unobtainable — Seasonal Event"][lang]}</option>
+                <option value="Level Milestone">{WISH_STATUS_I18N["Level Milestone"][lang]}</option>
               </select>
             </div>
 
             <div>
               <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)]">
-                Min Luck ({minLuck}%)
+                {t("Min Luck", "Luck tối thiểu")} ({minLuck}%)
               </label>
               <input
                 type="number"
@@ -315,12 +321,12 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
 
             <div>
               <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)]">
-                Min Control (e.g. 0.1)
+                {t("Min Control (e.g. 0.1)", "Control tối thiểu (VD: 0.1)")}
               </label>
               <input
                 type="number"
                 step={0.05}
-                placeholder="Any"
+                placeholder={t("Any", "Tất cả")}
                 value={minControl}
                 onChange={(e) => setMinControl(e.target.value)}
                 className="mt-1 h-8 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2 text-xs tabular-nums"
@@ -329,12 +335,12 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
 
             <div>
               <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)]">
-                Min Resilience (%)
+                {t("Min Resilience (%)", "Resilience tối thiểu (%)")}
               </label>
               <input
                 type="number"
                 step={10}
-                placeholder="Any"
+                placeholder={t("Any", "Tất cả")}
                 value={minResilience}
                 onChange={(e) => setMinResilience(e.target.value)}
                 className="mt-1 h-8 w-full rounded-xs border border-[var(--border-strong)] bg-[var(--bg)] px-2 text-xs tabular-nums"
@@ -343,7 +349,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
 
             <div>
               <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)]">
-                Min Lure Speed (%)
+                {t("Min Lure Speed (%)", "Lure Speed tối thiểu (%)")}
               </label>
               <input
                 type="number"
@@ -357,7 +363,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
 
             <div>
               <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)]">
-                Min Progress Speed (%)
+                {t("Min Progress Speed (%)", "Progress Speed tối thiểu (%)")}
               </label>
               <input
                 type="number"
@@ -371,7 +377,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
 
             <div>
               <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)]">
-                Min Base Mutation EV (x)
+                {t("Min Base Mutation EV (x)", "EV Đột biến gốc tối thiểu (x)")}
               </label>
               <input
                 type="number"
@@ -391,7 +397,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
                   onChange={(e) => setOnlyInfKg(e.target.checked)}
                   className="accent-[var(--teal)]"
                 />
-                <span>Infinite Max Kg only</span>
+                <span>{t("Infinite Max Kg only", "Chỉ lấy Max Kg Vô hạn")}</span>
               </label>
             </div>
 
@@ -402,7 +408,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
                 className="inline-flex h-8 items-center gap-1 rounded-xs border border-[var(--border-strong)] px-2.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-main)]"
               >
                 <X className="h-3 w-3" aria-hidden="true" />
-                <span>Reset Filters</span>
+                <span>{t("Reset Filters", "Đặt lại")}</span>
               </button>
             </div>
           </div>
@@ -412,8 +418,9 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
       {/* Results Count */}
       <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
         <span className="tabular-nums">
-          Showing <strong className="text-[var(--navy)]">{filteredRods.length}</strong> of{" "}
-          {rods.length} verified rods
+          {t("Showing", "Hiển thị")}{" "}
+          <strong className="text-[var(--navy)]">{filteredRods.length}</strong> / {rods.length}{" "}
+          {t("verified rods", "Rod đã kiểm chứng")}
         </span>
         {(query || activeTag !== "all" || hasActiveAdvanced) && (
           <button
@@ -421,7 +428,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
             onClick={resetAll}
             className="font-semibold text-[var(--teal)] hover:underline"
           >
-            Clear all filters
+            {t("Clear all filters", "Xóa toàn bộ bộ lọc")}
           </button>
         )}
       </div>
@@ -430,27 +437,33 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
       {filteredRods.length === 0 ? (
         <div className="border border-[var(--border)] bg-[var(--surface)] p-10 text-center">
           <p className="font-display text-base font-bold text-[var(--navy)]">
-            No fishing rods match your current filter criteria.
+            {t(
+              "No fishing rods match your current filter criteria.",
+              "Không tìm thấy cây cần nào khớp bộ lọc hiện tại."
+            )}
           </p>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Try relaxing minimum Luck, Control, or Mutation EV thresholds.
+            {t(
+              "Try relaxing minimum Luck, Control, or Mutation EV thresholds.",
+              "Hãy thử giảm bớt ngưỡng Luck, Control hoặc EV đột biến."
+            )}
           </p>
           <button
             type="button"
             onClick={resetAll}
             className="mt-4 rounded-sm bg-[#102A35] px-4 py-2 text-xs font-semibold text-white"
           >
-            Reset Filters
+            {t("Reset Filters", "Đặt lại bộ lọc")}
           </button>
         </div>
       ) : viewMode === "grid" ? (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {filteredRods.map((rod) => {
             const tierMeta = TIER_DEFINITIONS[rod.wishTier];
             return (
               <article
                 key={rod.slug}
-                className={`flex flex-col justify-between border border-[var(--border)] border-l-3 ${tierMeta.borderClass} bg-[var(--surface)] p-4`}
+                className={`flex min-w-0 flex-col justify-between border border-[var(--border)] border-l-3 ${tierMeta.borderClass} bg-[var(--surface)] p-4`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -473,7 +486,9 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
                           {rod.name}
                         </Link>
                       </h2>
-                      <p className="text-xs font-medium text-[var(--teal)]">{rod.wishStatus}</p>
+                      <p className="text-xs font-medium text-[var(--teal)]">
+                        {WISH_STATUS_I18N[rod.wishStatus][lang]}
+                      </p>
                     </div>
                     <Link
                       href={`/rods/${rod.slug}`}
@@ -525,13 +540,13 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
                     </span>
                     <span className="text-[var(--text-secondary)]">/10</span>
                     <span className="ml-2 text-[11px] text-[var(--text-secondary)]">
-                      {rod.verdict.wishDecision}
+                      {WISH_DECISION_I18N[rod.verdict.wishDecision]?.[lang] ?? rod.verdict.wishDecision}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/compare?rods=${rod.slug}`}
-                      title={`Compare ${rod.name}`}
+                      title={t(`Compare ${rod.name}`, `So sánh ${rod.name}`)}
                       className="rounded-xs border border-[var(--border)] p-1 text-[var(--text-secondary)] hover:border-[var(--teal)] hover:text-[var(--teal)]"
                     >
                       <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
@@ -540,7 +555,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
                       href={`/rods/${rod.slug}`}
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--teal)] hover:underline"
                     >
-                      <span>Details</span>
+                      <span>{t("Details", "Chi tiết")}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   </div>

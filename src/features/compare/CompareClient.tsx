@@ -7,6 +7,8 @@ import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, Plus, Target, Trash2 } from "lucide-react";
 import type { FishingRod } from "@/types/rod";
 import { TIER_DEFINITIONS } from "@/lib/scoring";
+import { useLanguage } from "@/components/LanguageProvider";
+import { WISH_DECISION_I18N, WISH_STATUS_I18N } from "@/lib/i18n";
 
 type PlayerGoal =
   | "wish-limited"
@@ -17,14 +19,14 @@ type PlayerGoal =
   | "beginner"
   | "all-biome";
 
-const GOALS: { id: PlayerGoal; label: string }[] = [
-  { id: "wish-limited", label: "Best Limited Wish Pick" },
-  { id: "money", label: "Max Money Making (C$/hr)" },
-  { id: "boss", label: "Scylla / Boss Fishing" },
-  { id: "comfort", label: "Easy / Casual / Mobile Comfort" },
-  { id: "shiny", label: "Shiny & Sparkling Quests" },
-  { id: "beginner", label: "Beginner / Lv 0 Progression" },
-  { id: "all-biome", label: "All-Biome Lava / Brine Access" },
+const GOALS: { id: PlayerGoal; en: string; vi: string }[] = [
+  { id: "wish-limited", en: "Best Limited Wish Pick", vi: "Rod Limited Đáng Wish Nhất" },
+  { id: "money", en: "Max Money Making (C$/hr)", vi: "Kiếm Tiền Tối Đa (C$/giờ)" },
+  { id: "boss", en: "Scylla / Boss Fishing", vi: "Săn Scylla / Boss" },
+  { id: "comfort", en: "Easy / Casual / Mobile Comfort", vi: "Kéo Nhàn / Dễ Chơi / Mobile" },
+  { id: "shiny", en: "Shiny & Sparkling Quests", vi: "Săn Shiny & Sparkling" },
+  { id: "beginner", en: "Beginner / Lv 0 Progression", vi: "Tân thủ / Cày từ Lv 0" },
+  { id: "all-biome", en: "All-Biome Lava / Brine Access", vi: "Câu Mọi Hồ Lava / Brine" },
 ];
 
 function num(v: number | "inf" | "-inf" | null): number {
@@ -150,6 +152,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
 
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(initialSlugs);
   const [goal, setGoal] = useState<PlayerGoal>("wish-limited");
+  const { lang, t } = useLanguage();
 
   const comparedRods = useMemo(
     () =>
@@ -208,7 +211,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
       <div className="border border-[var(--border)] bg-[var(--surface)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
           <span className="text-xs font-bold uppercase tracking-wider text-[var(--navy)]">
-            Selected Rods ({comparedRods.length} / 4)
+            {t("Selected Rods", "Các Rod đang chọn")} ({comparedRods.length} / 4)
           </span>
           {selectedSlugs.length < 4 && (
             <button
@@ -217,12 +220,12 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
               className="inline-flex items-center gap-1 rounded-xs border border-[var(--teal)] px-2.5 py-1 text-xs font-semibold text-[var(--teal)] hover:bg-[var(--teal)]/10"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Add Rod Slot</span>
+              <span>{t("Add Rod Slot", "Thêm ô so sánh")}</span>
             </button>
           )}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {selectedSlugs.map((slug, idx) => (
             <div key={`${slug}-${idx}`} className="flex items-center gap-1.5">
               <select
@@ -262,7 +265,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
           <thead>
             <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)]">
               <th className="w-44 px-4 py-3 text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)]">
-                Attribute
+                {t("Attribute", "Thuộc tính")}
               </th>
               {comparedRods.map((rod) => (
                 <th key={rod.slug} className="min-w-[165px] border-l border-[var(--border)] px-4 py-3">
@@ -299,7 +302,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
           <tbody className="tabular-nums divide-y divide-[var(--border)]">
             <tr>
               <td className="bg-[var(--bg)]/50 px-4 py-2.5 font-semibold text-[var(--text-secondary)]">
-                Atlas Weighted Score
+                {t("Atlas Weighted Score", "Điểm Trọng số Atlas")}
               </td>
               {comparedRods.map((r) => (
                 <td
@@ -315,12 +318,16 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
 
             <tr>
               <td className="bg-[var(--bg)]/50 px-4 py-2.5 font-semibold text-[var(--text-secondary)]">
-                Wish Value / Status
+                {t("Wish Value / Status", "Giá trị Wish / Trạng thái")}
               </td>
               {comparedRods.map((r) => (
                 <td key={r.slug} className="border-l border-[var(--border)] px-4 py-2.5">
-                  <div className="font-semibold text-[var(--navy)]">{r.verdict.wishDecision}</div>
-                  <div className="text-[11px] text-[var(--text-secondary)]">{r.wishStatus}</div>
+                  <div className="font-semibold text-[var(--navy)]">
+                    {WISH_DECISION_I18N[r.verdict.wishDecision]?.[lang] ?? r.verdict.wishDecision}
+                  </div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">
+                    {WISH_STATUS_I18N[r.wishStatus][lang]}
+                  </div>
                 </td>
               ))}
             </tr>
@@ -359,7 +366,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
 
             <tr>
               <td className="bg-[var(--bg)]/50 px-4 py-2.5 font-semibold text-[var(--text-secondary)]">
-                Control (Bar Width)
+                Control ({t("Bar Width", "Độ rộng thanh")})
               </td>
               {comparedRods.map((r) => (
                 <td
@@ -371,7 +378,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
                   {r.stats.control} ({Math.round((0.3 + r.stats.control) * 100)}%)
                   {r.stats.controlHardCap !== null && r.stats.controlHardCap !== undefined && (
                     <span className="block text-[10px] font-medium text-[#8F6F36] dark:text-[#E6CFA3]">
-                      Cap {r.stats.controlHardCap}
+                      Hard Cap {r.stats.controlHardCap}
                     </span>
                   )}
                 </td>
@@ -405,7 +412,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
                     (r.stats.durability ?? -1) === maxDur && maxDur > 0
                   )}`}
                 >
-                  {r.stats.durability !== null ? r.stats.durability : "Unknown (Testing)"}
+                  {r.stats.durability !== null ? r.stats.durability : t("Unknown (Testing)", "Chưa xác nhận")}
                 </td>
               ))}
             </tr>
@@ -440,7 +447,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
                     (r.baseMutationEV ?? 0) === maxEV && maxEV > 0
                   )}`}
                 >
-                  {r.baseMutationEV !== null ? `${r.baseMutationEV.toFixed(2)}x` : "Cross-check"}
+                  {r.baseMutationEV !== null ? `${r.baseMutationEV.toFixed(2)}x` : t("Cross-check", "Cần đối chiếu")}
                   <div className="mt-0.5 text-[10px] font-normal text-[var(--text-secondary)]">
                     {r.mutations.map((m) => `${m.name} (${m.multiplier}x)`).join(", ")}
                   </div>
@@ -450,7 +457,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
 
             <tr>
               <td className="bg-[var(--bg)]/50 px-4 py-2.5 font-semibold text-[var(--text-secondary)]">
-                Money Making / Boss Score
+                {t("Money Making / Boss Score", "Điểm Kiếm tiền / Boss")}
               </td>
               {comparedRods.map((r) => (
                 <td
@@ -467,7 +474,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
 
             <tr>
               <td className="bg-[var(--bg)]/50 px-4 py-2.5 font-semibold text-[var(--text-secondary)]">
-                Passive Summary
+                {t("Passive Summary", "Tóm tắt Passive")}
               </td>
               {comparedRods.map((r) => (
                 <td
@@ -481,7 +488,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
 
             <tr>
               <td className="bg-[var(--bg)]/50 px-4 py-2.5 font-semibold text-[var(--text-secondary)]">
-                Enchant Potential (BiS)
+                {t("Enchant Potential (BiS)", "Tiềm năng Enchant (BiS)")}
               </td>
               {comparedRods.map((r) => (
                 <td
@@ -512,11 +519,13 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
           <Target className="h-5 w-5 text-[#B99A62]" aria-hidden="true" />
           <div>
             <h2 className="font-display text-lg font-extrabold text-[var(--navy)]">
-              Which Rod Should You Choose?
+              {t("Which Rod Should You Choose?", "Bạn Nên Chọn Rod Nào?")}
             </h2>
             <p className="text-xs text-[var(--text-secondary)]">
-              Select your primary gameplay goal below — the recommendation adapts to your goal
-              rather than always defaulting to the highest overall score.
+              {t(
+                "Select your primary gameplay goal below — the recommendation adapts to your goal rather than always defaulting to the highest overall score.",
+                "Chọn mục tiêu chơi của bạn bên dưới — gợi ý sẽ thay đổi theo mục tiêu thực tế thay vì luôn chọn Rod có điểm tổng cao nhất."
+              )}
             </p>
           </div>
         </div>
@@ -533,7 +542,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
                   : "border-[var(--border)] bg-[var(--bg)] text-[var(--text-main)] hover:border-[var(--teal)]"
               }`}
             >
-              {g.label}
+              {lang === "vi" ? g.vi : g.en}
             </button>
           ))}
         </div>
@@ -549,7 +558,9 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--teal)]">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Recommended Pick: {recommendation.winner.name}</span>
+                <span>
+                  {t("Recommended Pick:", "Đề xuất phù hợp nhất:")} {recommendation.winner.name}
+                </span>
               </div>
               <p className="mt-1 text-xs leading-relaxed text-[var(--text-main)]">
                 {recommendation.rationale}
@@ -560,7 +571,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
             href={`/rods/${recommendation.winner.slug}`}
             className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[#102A35] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#173F49] dark:bg-[#287C78]"
           >
-            <span>Open Guide</span>
+            <span>{t("Open Guide", "Xem Chi tiết")}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
