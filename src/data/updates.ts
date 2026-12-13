@@ -1,0 +1,123 @@
+import type { FischUpdateEntry } from "@/types/update";
+
+export const FISCH_UPDATES: FischUpdateEntry[] = [
+  {
+    id: "v2-13-0",
+    version: "v2.13.0",
+    title: "2hollis Live Concert & Northstar Crash",
+    date: "2026-12-05",
+    category: "Event",
+    summary:
+      "Introduced the 2hollis Live Concert event, Sprocket NPC, Pirouette mutation, and winter event cosmetics. Core endgame & Wish rod balance remained intact.",
+    affectedRods: [],
+    highlights: [
+      "Added 2hollis X FISCH live concert location and Sprocket NPC quest.",
+      "Added Pirouette mutation and Northstar Express boat.",
+      "No stat nerfs to the Top 10 Endgame or Lv 0 Versatile rods.",
+    ],
+    sourceName: "Official Fisch Wiki — Version 2.13",
+    sourceUrl: "https://fischipedia.org/wiki/2.13",
+    verificationStatus: "Verified",
+  },
+  {
+    id: "v2-12-1",
+    version: "v2.12.1",
+    title: "Fischmas 3 Advent Calendar & Minor Masteries",
+    date: "2026-12-01",
+    category: "New Rods",
+    summary:
+      "Launched the Fischmas Tide admin event and Advent Calendar introducing Gift Rod and Nutcracker Caster alongside two new Rod Masteries and QoL updates.",
+    affectedRods: [],
+    highlights: [
+      "Added Gift Rod and Nutcracker Caster (seasonal Advent Calendar).",
+      "Added Sammy Snowman companion and 4 festive mutations (Gifted, Holly, Northstar, Nutty).",
+      "Cross-checked Omniscient Spinecaster (v2.12 wiki revision: Lure 120%, Luck 300%, Resilience 30%).",
+    ],
+    sourceName: "Official Fisch Wiki — Version 2.12",
+    sourceUrl: "https://fischipedia.org/wiki/2.12",
+    verificationStatus: "Verified",
+  },
+  {
+    id: "v2-10-0",
+    version: "v2.10.0",
+    title: "Companion Hats & Custom Rod Animations",
+    date: "2026-11-14",
+    category: "Rod Balance",
+    summary:
+      "Added Companion Hats system and rolled out custom fishing rod animations to 6 rods including Castbound and Seraphic Rod.",
+    affectedRods: ["castbound", "seraphic-rod"],
+    highlights: [
+      "Castbound and Seraphic Rod received new custom animations.",
+      "Rebalanced Crew Rating milestone rewards and Shark Challenge reroll costs.",
+      "Fixed Record Breaker mobile usability issues.",
+    ],
+    sourceName: "Official Fisch Wiki — Version 2.10",
+    sourceUrl: "https://fischipedia.org/wiki/2.10",
+    verificationStatus: "Verified",
+  },
+  {
+    id: "v2-09-1",
+    version: "v2.09.1–2.09.2",
+    title: "Venue Encore Part 2 — Crow Split & Special Action Keybind",
+    date: "2026-11-08",
+    category: "Passive Adjustment",
+    summary:
+      "Major mechanical adjustments: Omniscient Spinecaster's Crow was split into two dedicated Crows with Passive-Block 2 in Offensive mode; Black Fairy and Oppressor migrated to the configurable Special Action Keybind.",
+    affectedRods: ["omniscient-spinecaster", "black-fairy", "oppressor"],
+    highlights: [
+      "Omniscient Spinecaster: split into 2 Omniscient Crows (1 attacks/pulls +4%-10% Progress, 1 collects fish); Offensive Passive-Block raised from 1 -> 2 (active fishing required).",
+      "Black Fairy & Oppressor: Soul Judgement and Parry now support configurable Special Action Keybind (including F key).",
+      "FischFright 3 concluded; Omniscient Spinecaster became unobtainable.",
+    ],
+    sourceName: "Official Fisch Wiki — Version 2.09",
+    sourceUrl: "https://fischipedia.org/wiki/2.09",
+    verificationStatus: "Verified",
+  },
+  {
+    id: "v2-08-0",
+    version: "v2.08.0",
+    title: "Venue Encore — Black Fairy & Oppressor Release",
+    date: "2026-10-31",
+    category: "New Rods",
+    summary:
+      "Released 5 new Underground Music Venue rods including Lv 0 meta titans Black Fairy (Draven) and Oppressor (Tormentor), redefining the overall C$/hour and Boss fishing hierarchy.",
+    affectedRods: ["black-fairy", "oppressor"],
+    highlights: [
+      "Added Black Fairy (188% Lure, 288% Luck, +16% Forced PS, Souls economy, 200 Durability).",
+      "Added Oppressor (300% Lure, 310% Luck, +10% Forced PS, Parry mechanic, 0.15 Control Hard Cap, +5 Disturbance).",
+      "Added 11 new mutations including Purgatorial (11.2x), Oppressed (11.2x), Despotism (8.9x), and Otherworldly (8x).",
+    ],
+    sourceName: "Official Fisch Wiki — Version 2.08",
+    sourceUrl: "https://fischipedia.org/wiki/2.08",
+    verificationStatus: "Verified",
+  },
+  {
+    id: "v2-0-0",
+    version: "v2.0.0",
+    title: "Skycrest & Wish of the Sky One-Time Rod Wish",
+    date: "2026-09-05",
+    category: "Wish System",
+    summary:
+      "Introduced the permanent Skycrest island, Ryusei NPC, and the one-time Wish of the Sky mechanic allowing players to wish for 1 previously unobtainable quest rod (20 eligible rods).",
+    affectedRods: [
+      "astraeus-serenade",
+      "castbound",
+      "polaris-serenade",
+      "chrysalis",
+      "wingripper",
+      "noiseform",
+      "fallen-snowblade",
+      "cinderstring",
+      "soulreaper",
+      "wingkeeper",
+    ],
+    highlights: [
+      "Players could claim 1 unobtainable non-limited-material quest rod via Ryusei / Wish Echo at Skycrest.",
+      "Eligible pool included Castbound, Astraeus Serenade, Polaris Serenade, Chrysalis, Wingripper, Noiseform, SOULREAPER, Wingkeeper, Cinderstring, and Fallen Snowblade.",
+      "Also expanded Sovereign / Keeperbound Altar meta alongside Empyrean Relic at Skycrest.",
+    ],
+    sourceName: "Official Fisch Wiki — Version 2.0 & Fischfest 2",
+    sourceUrl: "https://fischipedia.org/wiki/2.0",
+    verificationStatus: "Verified",
+  },
+];

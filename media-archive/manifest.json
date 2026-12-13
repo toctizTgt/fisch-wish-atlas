@@ -1,0 +1,367 @@
+{
+  "generatedAt": "2026-12-13",
+  "attribution": "Rod models, UI screenshots, passive GIFs, and Relic icons sourced from Official Fisch Wiki (fischipedia.org, CC BY-SA 4.0). Video embeds and thumbnails belong to their respective YouTube creators.",
+  "rods": {
+    "astraeus-serenade": {
+      "rodName": "Astraeus Serenade",
+      "localPath": "/images/rods/astraeus-serenade.png",
+      "archivePath": "media-archive/images/rods/astraeus-serenade.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/a/ae/Astraeus_Serenade.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Astraeus_Serenade",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 565168,
+      "verified": true
+    },
+    "castbound": {
+      "rodName": "Castbound",
+      "localPath": "/images/rods/castbound.png",
+      "archivePath": "media-archive/images/rods/castbound.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/6/6f/Castbound.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Castbound",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 125532,
+      "verified": true
+    },
+    "polaris-serenade": {
+      "rodName": "Polaris Serenade",
+      "localPath": "/images/rods/polaris-serenade.png",
+      "archivePath": "media-archive/images/rods/polaris-serenade.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/9/9e/Polaris_Serenade.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Polaris_Serenade",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 250790,
+      "verified": true
+    },
+    "chrysalis": {
+      "rodName": "Chrysalis",
+      "localPath": "/images/rods/chrysalis.png",
+      "archivePath": "media-archive/images/rods/chrysalis.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/0/01/Chrysalis.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Chrysalis",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 124136,
+      "verified": true
+    },
+    "wingripper": {
+      "rodName": "Wingripper",
+      "localPath": "/images/rods/wingripper.png",
+      "archivePath": "media-archive/images/rods/wingripper.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/7/70/Wingripper.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Wingripper",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 105761,
+      "verified": true
+    },
+    "omniscient-spinecaster": {
+      "rodName": "Omniscient Spinecaster",
+      "localPath": "/images/rods/omniscient-spinecaster.png",
+      "archivePath": "media-archive/images/rods/omniscient-spinecaster.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/e/e9/Omniscient_Spinecaster.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Omniscient_Spinecaster",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 103688,
+      "verified": true
+    },
+    "black-fairy": {
+      "rodName": "Black Fairy",
+      "localPath": "/images/rods/black-fairy.png",
+      "archivePath": "media-archive/images/rods/black-fairy.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/3/33/Black_Fairy.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Black_Fairy",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 529856,
+      "verified": true
+    },
+    "oppressor": {
+      "rodName": "Oppressor",
+      "localPath": "/images/rods/oppressor.png",
+      "archivePath": "media-archive/images/rods/oppressor.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/3/32/Oppressor.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Oppressor",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 780876,
+      "verified": true
+    },
+    "noiseform": {
+      "rodName": "Noiseform",
+      "localPath": "/images/rods/noiseform.png",
+      "archivePath": "media-archive/images/rods/noiseform.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/5/54/Noiseform.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Noiseform",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 278046,
+      "verified": true
+    },
+    "nates-blade": {
+      "rodName": "Nates Blade",
+      "localPath": "/images/rods/nates-blade.png",
+      "archivePath": "media-archive/images/rods/nates-blade.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/e/ee/Nates_Blade.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Nates_Blade",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 145261,
+      "verified": true
+    },
+    "fallen-snowblade": {
+      "rodName": "Fallen Snowblade",
+      "localPath": "/images/rods/fallen-snowblade.png",
+      "archivePath": "media-archive/images/rods/fallen-snowblade.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/1/1d/Fallen_Snowblade.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Fallen_Snowblade",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 138768,
+      "verified": true
+    },
+    "cinderstring": {
+      "rodName": "Cinderstring",
+      "localPath": "/images/rods/cinderstring.png",
+      "archivePath": "media-archive/images/rods/cinderstring.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/1/1d/Cinderstring.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Cinderstring",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 265450,
+      "verified": true
+    },
+    "soulreaper": {
+      "rodName": "SOULREAPER",
+      "localPath": "/images/rods/soulreaper.png",
+      "archivePath": "media-archive/images/rods/soulreaper.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/f/fc/SOULREAPER.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/SOULREAPER",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 168618,
+      "verified": true
+    },
+    "wingkeeper": {
+      "rodName": "Wingkeeper",
+      "localPath": "/images/rods/wingkeeper.png",
+      "archivePath": "media-archive/images/rods/wingkeeper.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/3/3a/Wingkeeper.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Wingkeeper",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 109620,
+      "verified": true
+    },
+    "onirifalx": {
+      "rodName": "Onirifalx",
+      "localPath": "/images/rods/onirifalx.png",
+      "archivePath": "media-archive/images/rods/onirifalx.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/e/e9/Onirifalx.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Onirifalx",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 138926,
+      "verified": true
+    },
+    "seraphic-rod": {
+      "rodName": "Seraphic Rod",
+      "localPath": "/images/rods/seraphic-rod.png",
+      "archivePath": "media-archive/images/rods/seraphic-rod.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/6/6f/Seraphic_Rod.png",
+      "sourcePageUrl": "https://fischipedia.org/wiki/Seraphic_Rod",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 69585,
+      "verified": true
+    }
+  },
+  "showcase": [
+    {
+      "rodSlug": "astraeus-serenade",
+      "type": "ui",
+      "caption": "Astraeus Serenade custom minigame UI",
+      "localPath": "/images/showcase/astraeus-serenade-ui.png",
+      "archivePath": "media-archive/images/showcase/astraeus-serenade-ui.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/5/57/Astraeus_Serenade_UI.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 78505
+    },
+    {
+      "rodSlug": "astraeus-serenade",
+      "type": "passive",
+      "caption": "Astraeus Serenade Flurry of Stars passive showcase",
+      "localPath": "/images/showcase/astraeus-serenade-ability.gif",
+      "archivePath": "media-archive/images/showcase/astraeus-serenade-ability.gif",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/7/74/Astraeus_Serenade_Ability.gif",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 10322216
+    },
+    {
+      "rodSlug": "astraeus-serenade",
+      "type": "passive",
+      "caption": "Astraeus Serenade Firefly Entity Mastery enhancement",
+      "localPath": "/images/showcase/astraeus-serenade-firefly.png",
+      "archivePath": "media-archive/images/showcase/astraeus-serenade-firefly.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/9/92/Astraeus_Serenade_Ability_Firefly_Entity.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 48275
+    },
+    {
+      "rodSlug": "polaris-serenade",
+      "type": "ui",
+      "caption": "Polaris Serenade custom minigame UI",
+      "localPath": "/images/showcase/polaris-serenade-ui.png",
+      "archivePath": "media-archive/images/showcase/polaris-serenade-ui.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/b/bd/Polaris_UI.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 12060
+    },
+    {
+      "rodSlug": "polaris-serenade",
+      "type": "passive",
+      "caption": "Polaris Serenade passive ability animation",
+      "localPath": "/images/showcase/polaris-serenade-ability.gif",
+      "archivePath": "media-archive/images/showcase/polaris-serenade-ability.gif",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/3/32/Polaris_Serenade_Ability.gif",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 1624890
+    },
+    {
+      "rodSlug": "polaris-serenade",
+      "type": "effect",
+      "caption": "Polaris Serenade Enchanted Tree catch effect",
+      "localPath": "/images/showcase/polaris-serenade-tree.gif",
+      "archivePath": "media-archive/images/showcase/polaris-serenade-tree.gif",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/9/91/Polaris_Serenade%27s_Ability_Enchanted_Tree.gif",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 1047515
+    },
+    {
+      "rodSlug": "polaris-serenade",
+      "type": "passive",
+      "caption": "Polaris Serenade Butterfly Entity passive",
+      "localPath": "/images/showcase/polaris-serenade-butterfly.png",
+      "archivePath": "media-archive/images/showcase/polaris-serenade-butterfly.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/9/92/Polaris_Serenade_Ability_Butterfly_Entity.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 51518
+    },
+    {
+      "rodSlug": "nates-blade",
+      "type": "ui",
+      "caption": "Nate's Blade custom minigame UI",
+      "localPath": "/images/showcase/nates-blade-ui.png",
+      "archivePath": "media-archive/images/showcase/nates-blade-ui.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/5/58/Nates_Blade_UI.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 53085
+    },
+    {
+      "rodSlug": "nates-blade",
+      "type": "passive",
+      "caption": "Nate's Blade Slash & expanding Control bar showcase",
+      "localPath": "/images/showcase/nates-blade-ability.gif",
+      "archivePath": "media-archive/images/showcase/nates-blade-ability.gif",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/6/62/Nates_Blade_Ability.gif",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 3979383
+    }
+  ],
+  "relics": [
+    {
+      "name": "Enchant Relic",
+      "localPath": "/images/relics/enchant-relic.png",
+      "archivePath": "media-archive/images/relics/enchant-relic.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/7/7d/Enchant_Relic.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 287386
+    },
+    {
+      "name": "Exalted Relic",
+      "localPath": "/images/relics/exalted-relic.png",
+      "archivePath": "media-archive/images/relics/exalted-relic.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/0/03/Exalted_Relic.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 269568
+    },
+    {
+      "name": "Cosmic Relic",
+      "localPath": "/images/relics/cosmic-relic.png",
+      "archivePath": "media-archive/images/relics/cosmic-relic.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/a/a2/Cosmic_Relic.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 239959
+    },
+    {
+      "name": "Twisted Relic",
+      "localPath": "/images/relics/twisted-relic.png",
+      "archivePath": "media-archive/images/relics/twisted-relic.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/7/7d/Twisted_Relic.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 318441
+    },
+    {
+      "name": "Empyrean Relic",
+      "localPath": "/images/relics/empyrean-relic.png",
+      "archivePath": "media-archive/images/relics/empyrean-relic.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/8/83/Empyrean_Relic.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 51538
+    },
+    {
+      "name": "Sovereign Relic",
+      "localPath": "/images/relics/sovereign-relic.png",
+      "archivePath": "media-archive/images/relics/sovereign-relic.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/3/3a/Sovereign_Relic.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 457986
+    },
+    {
+      "name": "Crested Relic",
+      "localPath": "/images/relics/crested-relic.png",
+      "archivePath": "media-archive/images/relics/crested-relic.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/0/05/Crested_Relic.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 60221
+    },
+    {
+      "name": "Invincible Relic",
+      "localPath": "/images/relics/invincible-relic.png",
+      "archivePath": "media-archive/images/relics/invincible-relic.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/c/c1/Invincible_Relic.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 188041
+    },
+    {
+      "name": "Song of the Deep",
+      "localPath": "/images/relics/song-of-the-deep.png",
+      "archivePath": "media-archive/images/relics/song-of-the-deep.png",
+      "sourceImageUrl": "https://static.wikitide.net/fischwiki/1/19/Song_of_the_Deep.png",
+      "attribution": "Official Fisch Wiki (fischipedia.org) — CC BY-SA 4.0",
+      "dateRetrieved": "2026-12-13",
+      "bytes": 281290
+    }
+  ],
+  "videosCount": 48
+}
