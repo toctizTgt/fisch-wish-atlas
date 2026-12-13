@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { assetUrl } from "@/lib/assets";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -143,7 +144,7 @@ export default async function RodDetailPage({
         <div className="flex flex-col items-center justify-center border border-[var(--border)] bg-[var(--bg)] p-6 lg:col-span-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={rod.image.localPath}
+            src={assetUrl(rod.image.localPath)}
             alt={`${rod.name} official fishing rod model`}
             className="max-h-56 w-auto object-contain"
           />
@@ -275,7 +276,7 @@ export default async function RodDetailPage({
                 <div className="flex h-40 items-center justify-center bg-[var(--bg)] p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.localPath}
+                    src={assetUrl(item.localPath)}
                     alt={item.caption}
                     loading="lazy"
                     className="max-h-36 w-auto object-contain"

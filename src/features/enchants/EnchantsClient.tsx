@@ -1,4 +1,5 @@
 "use client";
+import { assetUrl } from "@/lib/assets";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -267,7 +268,7 @@ export function EnchantsClient({
               <div className="mt-2 flex items-center gap-3 rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2.5 text-xs">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={selectedRod.image.localPath}
+                  src={assetUrl(selectedRod.image.localPath)}
                   alt={selectedRod.name}
                   className="h-11 w-11 shrink-0 object-contain"
                 />
@@ -630,7 +631,7 @@ export function EnchantsClient({
                       {e.relicIcon && (
                         /* eslint-disable-next-line @next/next/no-img-element */
                         <img
-                          src={e.relicIcon}
+                          src={assetUrl(e.relicIcon)}
                           alt={e.relicName}
                           loading="lazy"
                           className="h-9 w-9 shrink-0 rounded-xs border border-[var(--border)] bg-[var(--bg)] object-contain p-0.5"

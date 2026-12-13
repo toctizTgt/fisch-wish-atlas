@@ -1,4 +1,5 @@
 "use client";
+import { assetUrl } from "@/lib/assets";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -480,7 +481,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={rod.image.localPath}
+                        src={assetUrl(rod.image.localPath)}
                         alt={rod.name}
                         loading="lazy"
                         className="max-h-13 w-auto object-contain"
@@ -582,7 +583,7 @@ export function RodDatabaseClient({ rods }: { rods: FishingRod[] }) {
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
-                          src={rod.image.localPath}
+                          src={assetUrl(rod.image.localPath)}
                           alt={rod.name}
                           loading="lazy"
                           className="h-8 w-8 shrink-0 object-contain"

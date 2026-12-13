@@ -1,4 +1,5 @@
 "use client";
+import { assetUrl } from "@/lib/assets";
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -74,7 +75,7 @@ export function HomeSearchBar({ rods }: { rods: FishingRod[] }) {
               <div className="flex min-w-0 items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={rod.image.localPath}
+                  src={assetUrl(rod.image.localPath)}
                   alt={rod.name}
                   className="h-8 w-8 shrink-0 rounded-xs bg-[#102A35]/6 object-contain p-0.5"
                 />

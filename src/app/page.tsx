@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { assetUrl } from "@/lib/assets";
 import {
   ArrowRight,
   Award,
@@ -131,7 +132,7 @@ export default function HomePage() {
                 <div className="my-3 flex h-32 items-center justify-center bg-[#102A35]/[0.04] p-2 dark:bg-[#0A1820]/60">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={rod.image.localPath}
+                    src={assetUrl(rod.image.localPath)}
                     alt={`${rod.name} official Roblox Fisch rod model`}
                     className="max-h-28 w-auto object-contain"
                   />
@@ -193,7 +194,7 @@ export default function HomePage() {
                   <div className="mt-1.5 flex items-center gap-2.5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={rod.image.localPath}
+                      src={assetUrl(rod.image.localPath)}
                       alt={rod.name}
                       className="h-9 w-9 shrink-0 object-contain"
                     />
@@ -274,7 +275,7 @@ export default function HomePage() {
                     <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xs border border-[var(--border)] bg-[var(--bg)] p-1.5">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={rod.image.localPath}
+                        src={assetUrl(rod.image.localPath)}
                         alt={rod.name}
                         loading="lazy"
                         className="max-h-13 w-auto object-contain"

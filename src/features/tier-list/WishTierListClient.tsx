@@ -1,4 +1,5 @@
 "use client";
+import { assetUrl } from "@/lib/assets";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -138,7 +139,7 @@ export function WishTierListClient({ rods }: { rods: FishingRod[] }) {
                           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xs border border-[var(--border)] bg-[var(--bg)] p-1">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
-                              src={rod.image.localPath}
+                              src={assetUrl(rod.image.localPath)}
                               alt={rod.name}
                               loading="lazy"
                               className="max-h-10 w-auto object-contain"
@@ -204,7 +205,7 @@ export function WishTierListClient({ rods }: { rods: FishingRod[] }) {
                 </div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={selectedRod.image.localPath}
+                  src={assetUrl(selectedRod.image.localPath)}
                   alt={selectedRod.name}
                   className="h-16 w-16 shrink-0 rounded-xs border border-[var(--border)] bg-[var(--bg)] object-contain p-1"
                 />

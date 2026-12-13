@@ -1,4 +1,5 @@
 "use client";
+import { assetUrl } from "@/lib/assets";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -269,7 +270,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
                     <div className="flex h-20 items-center justify-center rounded-xs border border-[var(--border)] bg-[var(--bg)] p-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={rod.image.localPath}
+                        src={assetUrl(rod.image.localPath)}
                         alt={rod.name}
                         className="max-h-16 w-auto object-contain"
                       />
@@ -541,7 +542,7 @@ export function CompareClient({ rods }: { rods: FishingRod[] }) {
           <div className="flex items-start gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={recommendation.winner.image.localPath}
+              src={assetUrl(recommendation.winner.image.localPath)}
               alt={recommendation.winner.name}
               className="h-14 w-14 shrink-0 rounded-xs border border-[var(--border)] bg-[var(--surface)] object-contain p-1"
             />
